@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physik-Profi 🚀 Lern-App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1b3a;--paper:#fffdf6;--grid:#dde8f4;--yellow:#ffd84d;--pink:#ff6b9d;--blue:#4dabff;--green:#3ddc97;--orange:#ff9f43;--purple:#a66bff;--red:#ff5d5d;--water:#8fd3ff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Fredoka',system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;min-height:100vh;font-size:17px;line-height:1.45}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--yellow);border-bottom:3px solid var(--ink)}
+.logo{font-weight:700;font-size:1.3rem;cursor:pointer;user-select:none}
+.stars{background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:600;white-space:nowrap}
+main{max-width:880px;margin:0 auto;padding:18px 14px 70px}
+h1,h2,h3{margin:.2em 0 .4em;line-height:1.2}
+h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.15rem}
+.card{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:18px;margin-bottom:18px}
+.btn{font-family:inherit;font-size:1.05rem;font-weight:600;border:3px solid var(--ink);border-radius:14px;padding:10px 16px;background:#fff;box-shadow:3px 3px 0 var(--ink);cursor:pointer;color:var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{cursor:default}
+.btn.primary{background:var(--pink);color:#fff}
+.btn.go{background:var(--green)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.center{text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px}
+.tile{border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px;cursor:pointer;transition:transform .12s;text-align:left;font-family:inherit;color:var(--ink);font-size:1rem}
+.tile:hover{transform:rotate(-1.5deg) scale(1.03)}
+.tile .em{font-size:2.4rem;display:block;line-height:1.1}
+.tile b{display:block;font-size:1.1rem;margin:.25em 0 .15em}
+.tile small{opacity:.8}
+.tile .rec{display:inline-block;margin-top:6px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 8px;font-size:.8rem;font-weight:600}
+.section-title{display:inline-block;background:var(--ink);color:#fff;padding:4px 14px;border-radius:10px;transform:rotate(-1.5deg);margin:6px 0 14px;font-size:1.25rem}
+.hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bubble{position:relative;flex:1;min-width:220px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px 16px}
+.bubble:before{content:"";position:absolute;left:-16px;top:40%;border:8px solid transparent;border-right-color:var(--ink);border-width:10px 16px 10px 0}
+.bubble:after{content:"";position:absolute;left:-10px;top:calc(40% + 3px);border-style:solid;border-color:transparent #fff transparent transparent;border-width:7px 11px 7px 0}
+.joke{margin-top:8px;padding:8px 10px;background:#fff7d1;border-radius:10px;border:2px dashed var(--ink);font-size:.95rem}
+.wobble{animation:wob 3s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-4px)}}
+.merke{background:#fffbe0;border:3px dashed var(--ink);border-radius:14px;padding:12px 14px;margin:12px 0}
+.merke:before{content:"💡 Merke: ";font-weight:700}
+.achtung{background:#ffe3ea;border:3px solid var(--pink);border-radius:14px;padding:10px 14px;margin:12px 0}
+.tipp{background:#e3f6ff;border:3px solid var(--blue);border-radius:14px;padding:10px 14px;margin:12px 0}
+.big{font-size:3rem;line-height:1}
+.clip{font-size:2.6rem;text-align:center;letter-spacing:6px;margin:6px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.mini{border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff}
+.mini .em{font-size:1.8rem}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.97rem}
+.tbl th,.tbl td{border:2px solid var(--ink);padding:6px 8px;text-align:left}
+.tbl th{background:var(--yellow)}
+.tbl tr:nth-child(even) td{background:#f6f9ff}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.dots i.on{background:var(--pink)}
+.progress{height:16px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin:8px 0 14px}
+.progress div{height:100%;background:repeating-linear-gradient(45deg,var(--green),var(--green) 10px,#5ee8ad 10px,#5ee8ad 20px);transition:width .3s}
+.qtype{display:inline-block;font-size:.85rem;font-weight:600;background:var(--purple);color:#fff;border-radius:999px;padding:2px 10px}
+.q{font-size:1.3rem;margin:.5em 0}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{text-align:left;width:100%}
+.opts.tf .opt{text-align:center;font-size:1.25rem;padding:16px}
+.right{background:var(--green)!important;color:var(--ink)!important}
+.wrong{background:var(--red)!important;color:#fff!important}
+.sel{background:var(--yellow)!important;transform:scale(1.03)}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--ink);text-align:center;color:var(--pink)}
+.blank.filled{color:#0a8a55}
+.fb{margin-top:14px;border:3px solid var(--ink);border-radius:14px;padding:12px 14px}
+.fb.ok{background:#dcfbea}.fb.no{background:#ffe4e4}
+.fb b{font-size:1.15rem}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mcols .btn{width:100%;margin-bottom:10px;font-size:.95rem;text-align:left;padding:9px 11px}
+.inp{font-family:inherit;font-size:1.3rem;padding:8px 12px;border:3px solid var(--ink);border-radius:12px;width:160px}
+.unit{font-size:1.3rem;font-weight:600}
+.labwrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.labbox{text-align:center;font-weight:600}
+.crashstage{display:flex;justify-content:center;margin:8px 0}
+#kevin{transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+#car{transition:transform .6s ease}
+.result-big{font-size:4rem;text-align:center;line-height:1.1}
+.grade{display:inline-block;font-size:1.4rem;font-weight:700;padding:6px 16px;border:3px solid var(--ink);border-radius:12px;background:var(--yellow);transform:rotate(-2deg)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.back{background:none;border:none;font-family:inherit;font-size:1rem;cursor:pointer;color:var(--ink);text-decoration:underline;padding:0;margin-bottom:8px}
+footer{text-align:center;font-size:.8rem;opacity:.6;padding:10px}
+@media (max-width:560px){.mcols .btn{font-size:.85rem}.q{font-size:1.15rem}h1{font-size:1.5rem}.opts.tf{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" onclick="home()">⚛️ Physik-Profi</div>
+  <div class="stars" id="stars">⭐ 0</div>
+</header>
+<main id="app"></main>
+<footer>Mit Prof. Quanti lernen · Trägheit, Masse, Dichte, Einheiten & mehr</footer>
+<canvas id="confetti"></canvas>
+
+<script>
+/* ================== HILFSFUNKTIONEN ================== */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=n=>Number(n).toLocaleString('de-AT',{maximumFractionDigits:6});
+function parseNum(s){
+  s=String(s).trim().replace(/\s/g,'');
+  if(s.includes(',')) s=s.replace(/\./g,'').replace(',','.');
+  else if(/^[1-9]\d{0,2}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,'');
+  const n=parseFloat(s);return isNaN(n)?null:n;
+}
+function top0(){window.scrollTo({top:0,behavior:'smooth'})}
+
+/* Speicher (Sterne & Rekorde) */
+let store={stars:0,best:{}};
+try{const s=JSON.parse(localStorage.getItem('physikprofi')||'null');if(s)store=Object.assign(store,s)}catch(e){}
+function save(){try{localStorage.setItem('physikprofi',JSON.stringify(store))}catch(e){}}
+function addStars(n){store.stars+=n;save();updStars()}
+function updStars(){$('#stars').textContent='⭐ '+store.stars}
+
+const PRAISE=["Genial! 🧠","Einstein wäre neidisch! 😎","Volltreffer! 🎯","Physik-Profi! 🚀","Du hast echt Anziehungskraft! 🧲","Strom-stark! ⚡","Richtig – das sitzt wie ein Sicherheitsgurt! 🚗","Hammer! Das hat Masse! 🏋️","Super! Prof. Quanti tanzt vor Freude 💃"];
+const OOPS=["Knapp daneben! 🙈","Oje – ein kleiner Trägheitsfehler 😅","Hoppla! Ausgerutscht auf der Bananenschale 🍌","Nicht schlimm – aus Fehlern lernt man! 💪","Uff, das war ein Kurzschluss im Kopf ⚡😵"];
+const JOKES=[
+ "Was sagt der Physiker am Sonntag auf dem Sofa? „Ich bin nicht faul – ich bin träge!“ 🛋️",
+ "Volt und Ampere gehen ins Kino. Sagt Volt: „Watt für ein Film!“ 🎬",
+ "Warum leistet Herr Ohm nie Hilfe beim Umzug? Er leistet lieber Widerstand. 😤",
+ "Warum ist die Erde nie einsam? Sie hat so eine Anziehungskraft! 🌍💕",
+ "Was macht ein Kilogramm im Fitnessstudio? Es trainiert seine Masse! 🏋️",
+ "Lehrerin: „Was ist Trägheit?“ – Schüler: „Morgen erkläre ich es Ihnen.“ 😴",
+ "Wie nennt man einen Physiker, der Musik macht? Einen Akustik-Gitarristen! 🎸",
+ "Warum schwimmt Holz und Eisen nicht? Holz hat die geringere Dichte – Eisen ist einfach zu dicht dran am Grund! 🪵"
+];
+
+/* ================== CLIPARTS (SVG) ================== */
+function mascot(size=120){return `<svg class="wobble" width="${size}" height="${size*1.15}" viewBox="0 0 120 138" aria-label="Prof. Quanti">
+ <line x1="60" y1="34" x2="60" y2="16" stroke="#1d1b3a" stroke-width="4"/>
+ <circle cx="60" cy="11" r="8" fill="#fff59a" stroke="#1d1b3a" stroke-width="3"/>
+ <path d="M54 4 L50 -2 M66 4 L70 -2 M60 1 L60 -5" stroke="#ff9f43" stroke-width="2.5"/>
+ <ellipse cx="42" cy="128" rx="13" ry="6" fill="#1d1b3a"/><ellipse cx="78" cy="128" rx="13" ry="6" fill="#1d1b3a"/>
+ <circle cx="60" cy="78" r="46" fill="#ffd84d" stroke="#1d1b3a" stroke-width="4"/>
+ <path d="M24 66 Q10 70 14 84" stroke="#1d1b3a" stroke-width="4" fill="none"/>
+ <path d="M96 66 Q112 58 108 44" stroke="#1d1b3a" stroke-width="4" fill="none"/>
+ <circle cx="108" cy="42" r="5" fill="#fff" stroke="#1d1b3a" stroke-width="3"/>
+ <path d="M38 38 Q44 28 52 36 Q58 26 66 36 Q74 28 82 38" fill="none" stroke="#1d1b3a" stroke-width="4" stroke-linecap="round"/>
+ <line x1="16" y1="70" x2="104" y2="70" stroke="#1d1b3a" stroke-width="4"/>
+ <circle cx="45" cy="70" r="13" fill="#e8f7ff" stroke="#1d1b3a" stroke-width="4"/>
+ <circle cx="75" cy="70" r="13" fill="#e8f7ff" stroke="#1d1b3a" stroke-width="4"/>
+ <circle cx="47" cy="72" r="5.5" fill="#1d1b3a"/><circle cx="77" cy="72" r="5.5" fill="#1d1b3a"/>
+ <circle cx="49" cy="70" r="2" fill="#fff"/><circle cx="79" cy="70" r="2" fill="#fff"/>
+ <circle cx="32" cy="90" r="6" fill="#ff9ec0"/><circle cx="88" cy="90" r="6" fill="#ff9ec0"/>
+ <path d="M44 94 Q60 110 76 94" fill="#ff6b9d" stroke="#1d1b3a" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M52 99 L68 99" stroke="#fff" stroke-width="3"/>
+</svg>`}
+
+function dummy(cx,cy,r){ // Crashtest-Dummy-Kopf (Kreis mit Vierteln)
+ return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffd84d" stroke="#1d1b3a" stroke-width="3"/>
+ <path d="M${cx} ${cy} L${cx} ${cy-r} A${r} ${r} 0 0 1 ${cx+r} ${cy} Z" fill="#1d1b3a"/>
+ <path d="M${cx} ${cy} L${cx} ${cy+r} A${r} ${r} 0 0 1 ${cx-r} ${cy} Z" fill="#1d1b3a"/>`;
+}
+
+function cylSVG(ml,stone=false,w=110){
+ const top=20,bot=280,h=bot-top,y=v=>bot-v/100*h;
+ let ticks='';
+ for(let v=5;v<=100;v+=5){const yy=y(v),big=v%10===0;
+  ticks+=`<line x1="30" x2="${big?50:42}" y1="${yy}" y2="${yy}" stroke="#1d1b3a" stroke-width="${big?2:1.3}"/>`+(big?`<text x="54" y="${yy+4}" font-size="11" font-weight="600" fill="#1d1b3a" font-family="Fredoka,sans-serif">${v}</text>`:'');}
+ const wy=y(ml);
+ const st=stone?`<path d="M40 279 L37 262 L47 250 L63 252 L73 266 L70 279 Z" fill="#9aa0aa" stroke="#1d1b3a" stroke-width="2.5"/><circle cx="52" cy="262" r="2.5" fill="#6d727b"/><circle cx="62" cy="270" r="2" fill="#6d727b"/>`:'';
+ return `<svg viewBox="0 0 110 300" width="${w}" height="${w*300/110}">
+ <path d="M30 ${wy-4} Q55 ${wy+4} 80 ${wy-4} L80 ${bot} L30 ${bot} Z" fill="#8fd3ff" opacity=".85"/>
+ ${st}${ticks}
+ <path d="M30 ${wy-4} Q55 ${wy+4} 80 ${wy-4}" fill="none" stroke="#1f7fc4" stroke-width="2"/>
+ <rect x="28" y="8" width="54" height="274" rx="5" fill="none" stroke="#1d1b3a" stroke-width="3"/>
+ <path d="M28 12 Q20 8 24 4 L34 8" fill="none" stroke="#1d1b3a" stroke-width="3"/>
+ <rect x="12" y="282" width="86" height="12" rx="4" fill="#cfd8e3" stroke="#1d1b3a" stroke-width="3"/>
+ <text x="88" y="24" font-size="10" fill="#1d1b3a" font-family="Fredoka,sans-serif">ml</text>
+</svg>`}
+
+function scaleSVG(g){return `<svg viewBox="0 0 170 120" width="170" height="120">
+ <path d="M62 34 L56 20 L68 10 L88 12 L98 24 L92 34 Z" fill="#9aa0aa" stroke="#1d1b3a" stroke-width="2.5"/>
+ <rect x="30" y="34" width="110" height="10" rx="3" fill="#cfd8e3" stroke="#1d1b3a" stroke-width="3"/>
+ <rect x="15" y="44" width="140" height="64" rx="12" fill="#ffd84d" stroke="#1d1b3a" stroke-width="3"/>
+ <rect x="32" y="56" width="106" height="32" rx="6" fill="#d9f5e6" stroke="#1d1b3a" stroke-width="2.5"/>
+ <text x="85" y="79" text-anchor="middle" font-size="19" font-weight="700" font-family="monospace" fill="#1d1b3a">${fmt(g)} g</text>
+ <circle cx="40" cy="98" r="4" fill="#1d1b3a"/><circle cx="130" cy="98" r="4" fill="#ff5d5d"/>
+</svg>`}
+
+function balanceSVG(){return `<svg viewBox="0 0 220 130" width="220" height="130">
+ <rect x="100" y="40" width="20" height="74" fill="#cfd8e3" stroke="#1d1b3a" stroke-width="3"/>
+ <rect x="70" y="112" width="80" height="12" rx="4" fill="#ffd84d" stroke="#1d1b3a" stroke-width="3"/>
+ <line x1="20" y1="40" x2="200" y2="40" stroke="#1d1b3a" stroke-width="5" stroke-linecap="round"/>
+ <polygon points="110,30 104,42 116,42" fill="#ff6b9d" stroke="#1d1b3a" stroke-width="2"/>
+ <line x1="30" y1="40" x2="20" y2="80" stroke="#1d1b3a" stroke-width="2"/><line x1="30" y1="40" x2="40" y2="80" stroke="#1d1b3a" stroke-width="2"/>
+ <line x1="190" y1="40" x2="180" y2="80" stroke="#1d1b3a" stroke-width="2"/><line x1="190" y1="40" x2="200" y2="80" stroke="#1d1b3a" stroke-width="2"/>
+ <path d="M8 80 Q30 96 52 80 Z" fill="#cfd8e3" stroke="#1d1b3a" stroke-width="3"/>
+ <path d="M168 80 Q190 96 212 80 Z" fill="#cfd8e3" stroke="#1d1b3a" stroke-width="3"/>
+ <text x="30" y="76" text-anchor="middle" font-size="22">🍎</text>
+ <rect x="182" y="62" width="16" height="16" rx="3" fill="#888" stroke="#1d1b3a" stroke-width="2"/>
+ <text x="190" y="58" text-anchor="middle" font-size="10" font-family="Fredoka,sans-serif">200 g</text>
+</svg>`}
+
+/* ================== LERNSTATIONEN ================== */
+const TOPICS=[
+{id:'physik',em:'🌍',title:'Was ist Physik?',color:'#ffe08a',quiz:'mc',pages:[
+`<div class="clip">🔬🌈⚡🧲🔭</div>
+<h2>Physik = Natur-Detektiv sein 🕵️</h2>
+<p>Das Wort <b>Physik</b> kommt vom griechischen Wort <b>„physis“</b> und bedeutet <b>Natur</b>.</p>
+<p>Die Physik gehört zu den <b>Naturwissenschaften</b> – so wie ihre Geschwister Biologie 🌱 und Chemie 🧪.</p>
+<div class="tipp">🤔 Physiker fragen sich zum Beispiel: Warum fällt der Apfel nach <i>unten</i>? Warum sehen wir einen Regenbogen? Warum fliegt man im Auto nach vorne, wenn gebremst wird?</div>`,
+`<h2>Physik & Technik – ein Super-Team 🤝</h2>
+<div class="merke">Die Physik <b>beschreibt Naturerscheinungen</b> und <b>erforscht Naturgesetze</b>. Die praktische Anwendung dieser Erkenntnisse ist die Aufgabe der <b>Techniker</b>.<br><b>Technik/Mechanik ist also angewandte Physik!</b></div>
+<div class="grid2">
+ <div class="mini"><span class="em">🔍➡️👓</span><br>Physik erforscht, wie <b>Licht</b> durch Glas abgelenkt wird → Technik baut <b>Brillen</b>.</div>
+ <div class="mini"><span class="em">⚡➡️📱</span><br>Physik erforscht den <b>Strom</b> → Technik baut <b>Handy-Ladegeräte</b>.</div>
+ <div class="mini"><span class="em">🚗➡️🦺</span><br>Physik erforscht die <b>Trägheit</b> → Technik baut <b>Sicherheitsgurte & Airbags</b>.</div>
+</div>`]},
+{id:'teil',em:'🧩',title:'Teilgebiete der Physik',color:'#ffc6dc',quiz:'match',pages:[
+`<h2>Die Physik hat viele Zimmer 🏠</h2>
+<p>Die Physik ist so riesig, dass man sie in <b>Teilgebiete</b> aufteilt. Jedes hat einen eigenen Namen:</p>
+<div class="grid2">
+ <div class="mini"><span class="em">⚙️</span> <b>Mechanik</b><br>Lehre von Körpern und Kräften (Kräfte, Geschwindigkeit)</div>
+ <div class="mini"><span class="em">👀</span> <b>Optik</b><br>Lehre vom Licht (Sehen, Spiegel, Linsen)</div>
+ <div class="mini"><span class="em">🎵</span> <b>Akustik</b><br>Lehre vom Schall (Hören, Musikinstrumente)</div>
+ <div class="mini"><span class="em">🔥</span> <b>Wärmelehre</b><br>Lehre von den Wärmeerscheinungen (Wärme, Strahlung)</div>
+ <div class="mini"><span class="em">⚡</span> <b>Elektrizitätslehre</b><br>Lehre von den elektrischen Ladungen und vom Strom</div>
+ <div class="mini"><span class="em">🧲</span> <b>Magnetismus</b><br>Lehre von den magnetischen Erscheinungen</div>
+ <div class="mini"><span class="em">⚛️</span> <b>Atomphysik</b><br>Lehre vom Aufbau der Stoffe (Aufbau der Atome)</div>
+ <div class="mini"><span class="em">🌊</span> <b>Strömungslehre</b><br>Lehre von sich bewegenden Flüssigkeiten und Gasen</div>
+ <div class="mini"><span class="em">🔭</span> <b>Astronomie</b><br>Lehre von den Himmelskörpern (Sterne, Planeten …)</div>
+</div>`,
+`<h2>Eselsbrücken 🫏</h2>
+<div class="grid2">
+ <div class="mini">👓 <b>OPTIK</b> – denk an den <b>Optiker</b>: Dort gibt's Brillen fürs <b>Sehen</b> → Licht!</div>
+ <div class="mini">🎸 <b>AKUSTIK</b> – denk an die <b>Akustik-Gitarre</b> → Schall & Hören!</div>
+ <div class="mini">🌊 <b>STRÖMUNGSLEHRE</b> – wie die <b>Strömung</b> im Fluss → Flüssigkeiten & Gase in Bewegung!</div>
+ <div class="mini">🚀 <b>ASTRONOMIE</b> – <b>Astro</b>nauten fliegen zu den <b>Sternen</b>!</div>
+ <div class="mini">⚛️ <b>ATOMPHYSIK</b> – alles ist aus winzigen <b>Atomen</b> gebaut → Aufbau der Stoffe!</div>
+ <div class="mini">🏋️ <b>MECHANIK</b> – der Mechaniker in der Werkstatt arbeitet mit <b>Kräften</b>!</div>
+</div>
+<div class="achtung">⚠️ Achtung Falle: „Lehre vom Licht“ ist <b>Optik</b> – <u>nicht</u> Elektrizitätslehre! Eine Lampe braucht zwar Strom, aber das Licht selbst gehört zur Optik.</div>`]},
+{id:'mess',em:'📏',title:'Messgrößen & SI-Einheiten',color:'#c6e8ff',quiz:'fill',pages:[
+`<div class="clip">🎂⚖️🥚🧈</div>
+<h2>Mehr als Kuchenbacken 🍰</h2>
+<p>Ohne Physik würde kein Kuchen gelingen! Wenn du Mehl abwiegst, zeigt die Küchenwaage z. B. <b>„500 g“</b>.</p>
+<div class="grid2">
+ <div class="mini center"><span class="big">500</span><br><b>Maßzahl</b><br><small>Wie viel?</small></div>
+ <div class="mini center"><span class="big">g</span><br><b>Maßeinheit</b><br><small>Wovon? (Gramm)</small></div>
+ <div class="mini center"><span class="big">500 g</span><br><b>Messwert</b><br><small>beides zusammen</small></div>
+</div>
+<div class="merke">Physikalische Messgrößen sind physikalische Eigenschaften, die man <b>messen</b> kann. Ein <b>Messwert</b> besteht aus einer <b>Maßzahl</b> und einer <b>Maßeinheit</b>.</div>
+<div class="tipp">😜 Stell dir vor, im Rezept steht nur „500 Mehl“. 500 Gramm? 500 Kilo? 500 Säcke? Darum braucht man immer die Einheit!</div>`,
+`<h2>Die 7 Grundgrößen im SI 🌐</h2>
+<p>Damit alle Menschen auf der Welt gleich messen, gibt es das <b>Internationale Einheitensystem SI</b> (französisch: <i>„Système international d'unités“</i>). Es hat genau <b>7 Grundgrößen</b>:</p>
+<table class="tbl"><tr><th>Basisgröße</th><th>Einheit</th><th>Zeichen</th></tr>
+<tr><td>📏 Länge</td><td>Meter</td><td><b>m</b></td></tr>
+<tr><td>⚖️ Masse</td><td>Kilogramm</td><td><b>kg</b></td></tr>
+<tr><td>⏱️ Zeit</td><td>Sekunde</td><td><b>s</b></td></tr>
+<tr><td>🌡️ Temperatur</td><td>Kelvin</td><td><b>K</b></td></tr>
+<tr><td>⚡ Stromstärke</td><td>Ampere</td><td><b>A</b></td></tr>
+<tr><td>🧪 Stoffmenge</td><td>Mol</td><td><b>mol</b></td></tr>
+<tr><td>💡 Lichtstärke</td><td>Candela</td><td><b>cd</b></td></tr></table>
+<div class="tipp">🐭 Eselsbrücke für die Reihenfolge: <b>L</b>ustige <b>M</b>äuse <b>Z</b>iehen <b>T</b>äglich <b>S</b>ocken <b>S</b>tatt <b>L</b>atzhosen<br>= Länge, Masse, Zeit, Temperatur, Stromstärke, Stoffmenge, Lichtstärke</div>
+<p>Vier davon kennst du schon aus der Schule: <b>Länge, Masse, Zeit und Temperatur</b>.</p>
+<div class="achtung">🌡️ Im Alltag messen wir die Temperatur in <b>Grad Celsius (°C)</b> – die SI-Einheit ist aber <b>Kelvin (K)</b>!</div>`,
+`<h2>Zu groß? Zu klein? Vorsilben helfen! 🔎</h2>
+<p>Bei vielen Messungen kämen sehr große oder sehr kleine Zahlen heraus. Darum verwenden wir <b>Zehnerpotenzen</b> der Einheiten – mit Vorsilben:</p>
+<div class="grid2">
+ <div class="mini"><b>kilo (k)</b> = 1000-fach<br>1 km = 1000 m · 1 kg = 1000 g</div>
+ <div class="mini"><b>deka (da)</b> = 10-fach<br>1 dag = 10 g</div>
+ <div class="mini"><b>milli (m)</b> = Tausendstel<br>1 mm = 0,001 m · 1 mg = 0,001 g</div>
+</div>
+<div class="tipp">🐘 Ein Elefant in Milligramm? 5 000 000 000 mg … Viel zu viele Nullen! Lieber: 5 t.</div>`]},
+{id:'forscher',em:'👨‍🔬',title:'Forscher & ihre Einheiten',color:'#d8c6ff',quiz:'match',pages:[
+`<h2>Berühmte Forscher – berühmte Einheiten 🏅</h2>
+<p>Viele Einheiten sind nach Forschern benannt. Das ist wie ein Denkmal – nur zum Rechnen!</p>
+<table class="tbl"><tr><th>Forscher</th><th>Einheit</th><th>misst die …</th></tr>
+<tr><td>André Marie Ampère</td><td><b>Ampere (A)</b></td><td>⚡ elektrische Stromstärke (I)</td></tr>
+<tr><td>Antoine Henri Becquerel</td><td><b>Becquerel (Bq)</b></td><td>☢️ Aktivität einer radioaktiven Substanz (A)</td></tr>
+<tr><td>Charles Augustin de Coulomb</td><td><b>Coulomb (C)</b></td><td>🔋 elektrische Ladung (Q)</td></tr>
+<tr><td>Anders Celsius</td><td><b>Grad Celsius (°C)</b></td><td>🌡️ Temperatur (T)</td></tr>
+<tr><td>Michael Faraday</td><td><b>Farad (F)</b></td><td>🫙 elektrische Kapazität (C)</td></tr>
+<tr><td>Joseph Henry</td><td><b>Henry (H)</b></td><td>🌀 Induktivität (L)</td></tr>
+<tr><td>Heinrich Hertz</td><td><b>Hertz (Hz)</b></td><td>📻 Frequenz (f)</td></tr>
+<tr><td>James Prescott Joule</td><td><b>Joule (J)</b></td><td>🏗️ Arbeit (W)</td></tr>
+<tr><td>Sir Isaac Newton</td><td><b>Newton (N)</b></td><td>💪 Kraft (F)</td></tr>
+<tr><td>Georg Simon Ohm</td><td><b>Ohm (Ω)</b></td><td>🚧 elektrischer Widerstand (R)</td></tr>
+<tr><td>Blaise Pascal</td><td><b>Pascal (Pa)</b></td><td>🎈 Druck (p)</td></tr>
+<tr><td>Alessandro Volta</td><td><b>Volt (V)</b></td><td>🔌 elektrische Spannung (U)</td></tr>
+<tr><td>James Watt</td><td><b>Watt (W)</b></td><td>🚀 Leistung (P)</td></tr></table>`,
+`<h2>Tricks zum Merken 🧠</h2>
+<div class="tipp">🔠 <b>Profi-Trick:</b> Ist eine Einheit nach einer Person benannt, wird ihr Zeichen <b>großgeschrieben</b>: A, N, W, V, Pa, Hz … (bei Meter „m“ oder Sekunde „s“ dagegen klein!)</div>
+<div class="grid2">
+ <div class="mini">🍎 <b>Newton</b> – der Apfel fällt mit <b>Kraft</b> auf seinen Kopf → Kraft in N</div>
+ <div class="mini">🚧 <b>Ohm</b> – „Ohm-möglich, da komm ich nicht durch!“ → <b>Widerstand</b></div>
+ <div class="mini">🔌 <b>Volta</b> → <b>Volt</b> → Spannung (wie „volle Spannung“!)</div>
+ <div class="mini">🚂 <b>Watt</b> baute Dampfmaschinen mit viel <b>Leistung</b></div>
+ <div class="mini">📻 <b>Hertz</b> – dein <b>Herz</b> schlägt pro Sekunde öfter → <b>Frequenz</b> = wie oft</div>
+ <div class="mini">🎈 <b>Pascal</b> – <b>P</b>ascal = <b>p</b> wie <b>Druck</b> (pressure)</div>
+</div>
+<div class="joke">😂 Volt und Ampere gehen ins Kino. Sagt Volt: „<b>Watt</b> für ein Film!“</div>
+<div class="achtung">⚠️ Verwechslungsgefahr: Das Zeichen <b>W</b> steht für die Einheit <b>Watt</b> – aber <b>W</b> ist auch das Formelzeichen für die <b>Arbeit</b> (die in Joule gemessen wird)!</div>`]},
+{id:'traeg',em:'🚗',title:'Trägheit',color:'#c9f7dc',quiz:'crash',pages:[
+`<div class="clip">🚗💨🛑↪️</div>
+<h2>Wer bremst, fliegt … nach vorne! 😱</h2>
+<p>Wenn du im Auto mitfährst, merkst du:</p>
+<div class="grid2">
+ <div class="mini"><span class="em">🚦💨</span><br><b>Rasanter Start:</b> Es drückt dich <b>nach hinten</b> in den Sitz.</div>
+ <div class="mini"><span class="em">🛑</span><br><b>Vollbremsung:</b> Du wirst <b>nach vorne</b> geschleudert.</div>
+ <div class="mini"><span class="em">↪️</span><br><b>Kurve:</b> Es drückt dich <b>nach außen</b>.</div>
+</div>
+<p>Dieses Verhalten nennen wir <b>Trägheit</b>. Alle <b>Körper</b> wollen ihren <b>bisherigen Bewegungszustand beibehalten</b>. Sie sind <b>träge</b> – so wie du am Sonntagmorgen im Bett 🛌.</p>
+<div class="achtung">⚠️ Es heißt: Alle <b>KÖRPER</b> sind träge – nicht nur Lebewesen! Auch ein Stein 🪨, ein Auto 🚗 und deine Schultasche 🎒 sind träge.</div>`,
+`<h2>Das Trägheitsgesetz 📜</h2>
+<div class="merke">Ein Körper bleibt in <b>Ruhe</b> oder in <b>gleichförmiger Bewegung</b>, solange <b>keine Kraft</b> auf ihn einwirkt.</div>
+<div class="grid2">
+ <div class="mini"><span class="em">⚽😴</span><br>Ein Ball liegt in der Wiese. Er bleibt liegen – bis ihn jemand <b>kickt</b> (Kraft!).</div>
+ <div class="mini"><span class="em">🧍‍♂️🚌</span><br>Im Bus stehst du ohne Festhalten. Der Bus fährt los → du kippst nach hinten, weil dein Körper in Ruhe bleiben will.</div>
+ <div class="mini"><span class="em">🍽️🎩</span><br>Tischdecken-Trick: Zieht man die Decke ruckartig weg, bleiben die Teller stehen!</div>
+</div>
+<div class="tipp">🦺 Darum gibt es <b>Sicherheitsgurte</b> und <b>Airbags</b>: Sie bremsen deinen trägen Körper, wenn das Auto plötzlich stoppt.</div>`,
+`<h2>Masse macht träge 🏋️</h2>
+<p>Die Trägheit eines Körpers ist abhängig von seiner <b>Masse</b>.</p>
+<div class="grid2">
+ <div class="mini center"><span class="big">🏐</span><br>Volleyball: wenig Masse → <b>wenig träge</b> → leicht wegzustoßen</div>
+ <div class="mini center"><span class="big">⚫</span><br>Eisenkugel: viel Masse → <b>sehr träge</b> → du brauchst viel mehr Kraft!</div>
+</div>
+<div class="merke">Die <b>Masse</b> ist ein Maß für die <b>Trägheit</b> eines Körpers. Je größer seine Masse, desto größer seine Trägheit. Die Einheit der Masse ist das <b>Kilogramm (kg)</b>.</div>
+<div class="tipp">🖼️ Bilder lesen: Das Lenkrad zeigt, wo <b>vorne</b> ist. Kippt der Dummy Richtung Lenkrad → das Auto <b>bremst</b>. Kippt er in die Lehne → das Auto <b>fährt los</b>.</div>`]},
+{id:'masse',em:'⚖️',title:'Masse',color:'#ffd9b0',quiz:'conv',pages:[
+`<h2>Was ist Masse? ⚖️</h2>
+<div class="merke">Die Masse eines Körpers ist ein Maß für seine <b>Trägheit</b> und sein <b>Anziehungsvermögen</b>. Jeder Körper kann andere Körper anziehen.</div>
+<p>Körper bestehen aus verschiedensten <b>Materialien</b> („Stoffen“). Sie haben aber zwei gemeinsame <b>Eigenschaften</b>, die man unter dem Begriff <b>Masse</b> zusammenfasst:</p>
+<div class="grid2">
+ <div class="mini"><span class="em">🐢</span> <b>1. Trägheit</b><br>Jeder Körper setzt einer Änderung seiner <b>Geschwindigkeit</b> oder seiner Bewegungsrichtung einen Widerstand entgegen.</div>
+ <div class="mini"><span class="em">🧲🌍</span> <b>2. Anziehung</b><br>Zwischen allen Körpern gibt es eine Anziehungs- oder <b>Gravitationskraft</b>. Diese spüren wir auf der <b>Erde</b> als <b>Gewicht</b>.</div>
+</div>
+<p>Gleich schwere Körper = gleiche Massen. 🟰</p>`,
+`<h2>Wie viel ist 1 Kilogramm? 🧃</h2>
+<div class="merke"><b>1 kg</b> entspricht der Masse von <b>1 dm³ Wasser</b> (= 1 Liter) bei <b>+4 °C</b>.</div>
+<p class="center"><span class="big">🧃</span> Ein Liter-Packerl Saft wiegt also ungefähr 1 kg!</p>
+<h3>Die Umrechnungs-Treppe 🪜</h3>
+<table class="tbl"><tr><th>von</th><th>nach</th><th>Rechnung</th></tr>
+<tr><td>1 Tonne (t)</td><td>1000 Kilogramm (kg)</td><td>× 1000</td></tr>
+<tr><td>1 Kilogramm (kg)</td><td>100 Dekagramm (dag)</td><td>× 100</td></tr>
+<tr><td>1 Kilogramm (kg)</td><td>1000 Gramm (g)</td><td>× 1000</td></tr>
+<tr><td>1 Dekagramm (dag)</td><td>10 Gramm (g)</td><td>× 10</td></tr>
+<tr><td>1 Gramm (g)</td><td>1000 Milligramm (mg)</td><td>× 1000</td></tr></table>
+<p>Umgekehrt: <b>1 g = 0,001 kg</b> und <b>1 mg = 0,001 g</b>.</p>
+<div class="tipp">⬇️ Von der <b>großen</b> zur <b>kleinen</b> Einheit → <b>mal</b> rechnen (Zahl wird größer).<br>⬆️ Von der <b>kleinen</b> zur <b>großen</b> Einheit → <b>durch</b> rechnen (Zahl wird kleiner).</div>`,
+`<h2>Masse messen 🔬</h2>
+<div class="center">${balanceSVG()}</div>
+<p>Die Masse bestimmt man mit einer <b>Balkenwaage</b>: Man vergleicht die Masse eines Körpers mit <b>Wägestücken</b> bekannter Massen. Ist der Balken gerade, sind beide Seiten gleich schwer.</p>
+<p>In vielen Waagen befinden sich <b>Federn</b>, die durch das darauf lastende Gewicht <b>gedehnt oder gestaucht</b> werden. 🌀</p>
+<h3>Das Urkilogramm 👑</h3>
+<p>Das Urkilogramm ist ein <b>Zylinder aus Platin-Iridium</b> und liegt in <b>Paris</b> 🇫🇷 – gut bewacht wie ein Schatz!</p>
+<div class="tipp">🤓 Fun Fact: Seit 2019 wird das Kilogramm über eine Naturkonstante festgelegt. Der Zylinder ist sozusagen in Pension gegangen 👴 – aber er liegt immer noch in Paris.</div>`]},
+{id:'dichte',em:'🧊',title:'Dichte',color:'#b8f0f0',quiz:'lab',pages:[
+`<h2>Was ist Dichte? 🧊</h2>
+<p>Ein Würfel aus Holz 🪵 und ein gleich großer Würfel aus Eisen 🔩 – welcher ist schwerer? Natürlich Eisen! Obwohl beide gleich groß sind. Der Grund: die <b>Dichte</b>.</p>
+<div class="merke">Unter der <b>Dichte</b> eines Stoffes verstehen wir die <b>Masse pro Raumeinheit</b> (also wie viel Gramm in 1 cm³ stecken).<br>Mithilfe der Dichte können wir <b>Stoffe voneinander unterscheiden</b>.</div>
+<p class="center" style="font-size:1.6rem"><b>Dichte = Masse : Volumen</b><br><span style="font-size:1.2rem">ρ = m / V &nbsp;&nbsp; Einheit: g/cm³</span></p>
+<table class="tbl"><tr><th>Stoff</th><th>Dichte (g/cm³)</th></tr>
+<tr><td>🪟 Glas</td><td>ca. 2,5</td></tr><tr><td>🥫 Aluminium</td><td>2,7</td></tr><tr><td>🔩 Eisen</td><td>7,9</td></tr>
+<tr><td>🟠 Kupfer</td><td>8,9</td></tr><tr><td>🥈 Silber</td><td>10,5</td></tr><tr><td>⚓ Blei</td><td>11,3</td></tr><tr><td>🥇 Gold</td><td>19,3</td></tr></table>
+<div class="tipp">💧 Wichtig: <b>1 ml = 1 cm³</b> – darum darf man ml einfach als cm³ schreiben.</div>`,
+`<h2>Dichte-Bestimmung bei Feststoffen 🧪</h2>
+<p>Ein Quader lässt sich ausmessen – aber ein krummer Stein? Da hilft ein Trick mit Wasser!</p>
+<div class="labwrap">
+ <div class="labbox">① Wiegen<br>${scaleSVG(54)}<br>m = 54 g</div>
+ <div class="labbox">② Wasser<br>${cylSVG(40,false,80)}<br>40 ml</div>
+ <div class="labbox">③ Probe rein<br>${cylSVG(60,true,80)}<br>60 ml</div>
+</div>
+<p>④ <b>Volumen der Probe</b> = 60 ml − 40 ml = <b>20 ml = 20 cm³</b><br>⑤ <b>Dichte</b> = 54 g : 20 cm³ = <b>2,7 g/cm³</b> → Das ist <b>Aluminium</b>! 🥫</p>
+<div class="achtung">👁️ <b>Richtig ablesen:</b> Die Wasseroberfläche ist gewölbt (<b>Meniskus</b>). Man liest an der <b>tiefsten Stelle</b> ab – und die Augen müssen auf <b>gleicher Höhe</b> sein. Wer von oben schaut, liest falsch ab!</div>`]}
+];
+
+/* ================== FRAGEN ================== */
+const MC=[
+{q:'Das griechische Wort „physis“ bedeutet …',o:['Natur','Kraft','Bewegung','Sternenhimmel'],a:0,e:'Physik kommt von „physis“ = Natur.'},
+{q:'Zu welchen Wissenschaften gehört die Physik?',o:['zu den Naturwissenschaften','zu den Sprachwissenschaften','zu den Sportwissenschaften','zu den Kochwissenschaften 🍝'],a:0,e:'Physik ist – wie Biologie und Chemie – eine Naturwissenschaft.'},
+{q:'Technik bzw. Mechanik ist …',o:['angewandte Physik','eine Sprache','das Gegenteil von Physik','eine Unterart der Biologie'],a:0,e:'Techniker wenden die Erkenntnisse der Physik praktisch an.'},
+{q:'Was macht die Physik?',o:['Sie beschreibt Naturerscheinungen und erforscht Naturgesetze.','Sie baut Autos.','Sie schreibt Gesetze für das Parlament.','Sie erfindet Kuchenrezepte.'],a:0,e:'Die praktische Anwendung (Autos bauen) ist Aufgabe der Technik.'},
+{q:'Die Waage zeigt „500 g“. Was ist die 500?',o:['die Maßzahl','die Maßeinheit','die Messgröße','das Gewicht des Kuchens'],a:0,e:'500 = Maßzahl, g = Maßeinheit, beides zusammen = Messwert.'},
+{q:'Die Waage zeigt „500 g“. Was ist das „g“?',o:['die Maßeinheit','die Maßzahl','die Grundgröße','ein Tippfehler'],a:0,e:'g steht für Gramm – das ist die Maßeinheit.'},
+{q:'Ein Messwert besteht aus …',o:['Maßzahl und Maßeinheit','Maßzahl und Messgerät','Messgröße und Waage','zwei Zahlen'],a:0,e:'Messwert = Maßzahl + Maßeinheit.'},
+{q:'Wie viele Grundgrößen hat das SI-Einheitensystem?',o:['7','4','10','13'],a:0,e:'Länge, Masse, Zeit, Temperatur, Stromstärke, Stoffmenge, Lichtstärke = 7.'},
+{q:'Welche ist die SI-Einheit der Temperatur?',o:['Kelvin (K)','Grad Celsius (°C)','Joule (J)','Watt (W)'],a:0,e:'Im Alltag nutzen wir °C, im SI-System ist es aber Kelvin.'},
+{q:'In welcher Einheit misst man die Stoffmenge?',o:['Mol (mol)','Meter (m)','Candela (cd)','Masse (kg)'],a:0,e:'Stoffmenge → Mol.'},
+{q:'Die Lichtstärke misst man in …',o:['Candela (cd)','Lux-Leuchten','Volt (V)','Hertz (Hz)'],a:0,e:'Lichtstärke → Candela (cd). Candela heißt auf Latein „Kerze“ 🕯️.'},
+{q:'Welche Größe ist KEINE der 7 SI-Grundgrößen?',o:['Kraft','Länge','Zeit','Masse'],a:0,e:'Die Kraft (Newton) ist keine Grundgröße.'},
+{q:'Welches Zeichen hat die Einheit Sekunde?',o:['s','S','sek','Sd'],a:0,e:'Sekunde → s (klein!).'},
+{q:'In welcher Einheit misst man die Kraft?',o:['Newton (N)','Watt (W)','Pascal (Pa)','Kilogramm (kg)'],a:0,e:'Kraft → Newton (N), benannt nach Sir Isaac Newton 🍎.'},
+{q:'Die elektrische Spannung (U) misst man in …',o:['Volt (V)','Ampere (A)','Ohm (Ω)','Hertz (Hz)'],a:0,e:'Spannung → Volt, benannt nach Alessandro Volta.'},
+{q:'Was misst man in Ohm (Ω)?',o:['den elektrischen Widerstand','die Frequenz','die Ladung','den Druck'],a:0,e:'Ohm → elektrischer Widerstand (R).'},
+{q:'Was misst man in Hertz (Hz)?',o:['die Frequenz','die Leistung','die Temperatur','die Kraft'],a:0,e:'Hertz → Frequenz (f) = wie oft etwas pro Sekunde passiert.'},
+{q:'Was misst man in Watt (W)?',o:['die Leistung','die Arbeit','die Spannung','die Masse'],a:0,e:'Watt → Leistung (P). Die Arbeit misst man in Joule.'},
+{q:'Was misst man in Pascal (Pa)?',o:['den Druck','die Dichte','die Kapazität','die Stromstärke'],a:0,e:'Pascal → Druck (p).'},
+{q:'Was misst man in Joule (J)?',o:['die Arbeit','die Leistung','die Lichtstärke','die Zeit'],a:0,e:'Joule → Arbeit (W).'},
+{q:'Was misst man in Becquerel (Bq)?',o:['die Aktivität einer radioaktiven Substanz','die Induktivität','die Frequenz','die Ladung'],a:0,e:'Becquerel → Aktivität (A) radioaktiver Stoffe ☢️.'},
+{q:'Welche Größe misst man in Farad (F)?',o:['die elektrische Kapazität','die Kraft','die Frequenz','die Temperatur'],a:0,e:'Farad (nach Michael Faraday) → elektrische Kapazität (C).'},
+{q:'Welche Größe misst man in Coulomb (C)?',o:['die elektrische Ladung','die Kapazität','die Temperatur','die Stromstärke'],a:0,e:'Coulomb → elektrische Ladung (Q).'},
+{q:'Welches Zeichen hat die Einheit Ohm?',o:['Ω','O','Oh','R'],a:0,e:'Ohm → Ω (griechischer Buchstabe Omega). R ist das Formelzeichen für den Widerstand.'},
+{q:'Bei einer Vollbremsung wirst du …',o:['nach vorne geschleudert','nach hinten in den Sitz gedrückt','nach oben gehoben','gar nicht bewegt'],a:0,e:'Dein Körper will mit der alten Geschwindigkeit weiterfahren → nach vorne.'},
+{q:'Bei einem rasanten Start wirst du …',o:['nach hinten in den Sitz gedrückt','nach vorne geschleudert','nach außen gedrückt','zum Fenster hinaus katapultiert 🚀'],a:0,e:'Dein Körper will in Ruhe bleiben → das Auto fährt „unter dir weg“ → nach hinten.'},
+{q:'In einer Kurve drückt es dich …',o:['nach außen','nach innen','nach oben','nach hinten'],a:0,e:'Dein Körper will geradeaus weiter → nach außen.'},
+{q:'Die Trägheit eines Körpers hängt ab von seiner …',o:['Masse','Farbe','Form','Temperatur'],a:0,e:'Je größer die Masse, desto größer die Trägheit.'},
+{q:'Wie lautet die Maßeinheit für die Trägheit?',o:['kg','m/s','m/s²','°C'],a:0,e:'Die Masse ist das Maß für die Trägheit – und die Masse misst man in kg.'},
+{q:'Was ist schwerer von dir wegzustoßen?',o:['eine Eisenkugel','ein Volleyball','beides gleich','ein Luftballon'],a:0,e:'Die Eisenkugel hat mehr Masse → mehr Trägheit → du brauchst mehr Kraft.'},
+{q:'Die Masse eines Körpers ist ein Maß für seine Trägheit und sein …',o:['Anziehungsvermögen','Aussehen','Volumen','Alter'],a:0,e:'Masse = Maß für Trägheit + Anziehungsvermögen.'},
+{q:'1 kg entspricht der Masse von …',o:['1 dm³ (1 Liter) Wasser bei +4 °C','1 m³ Wasser','1 cm³ Wasser','1 Liter Luft'],a:0,e:'1 dm³ = 1 Liter Wasser bei +4 °C wiegt 1 kg.'},
+{q:'Woraus besteht das Urkilogramm?',o:['Platin-Iridium','Gold','Eisen','Schokolade 🍫'],a:0,e:'Ein Zylinder aus Platin-Iridium.'},
+{q:'Wo liegt das Urkilogramm?',o:['in Paris','in Wien','in Berlin','in London'],a:0,e:'In Paris 🇫🇷.'},
+{q:'Womit bestimmt man die Masse, indem man mit Wägestücken vergleicht?',o:['mit einer Balkenwaage','mit einem Messzylinder','mit einem Thermometer','mit einem Lineal'],a:0,e:'Balkenwaage: Körper gegen Wägestücke bekannter Masse.'},
+{q:'Was bedeutet „dag“?',o:['Dekagramm','Doppelgramm','Dezigramm','Dag-Gramm'],a:0,e:'dag = Dekagramm = 10 g. In Österreich sagt man oft „Deka“ 🥓.'},
+{q:'Wie lautet die Formel für die Dichte?',o:['Dichte = Masse : Volumen','Dichte = Volumen : Masse','Dichte = Masse · Volumen','Dichte = Masse + Volumen'],a:0,e:'ρ = m / V'},
+{q:'Wie liest man einen Messzylinder richtig ab?',o:['an der tiefsten Stelle des Meniskus, Augen auf gleicher Höhe','an der höchsten Stelle, von oben schauen','am Rand des Glases','irgendwo, Hauptsache schnell'],a:0,e:'Tiefste Stelle + Augenhöhe = richtig.'},
+{q:'Wie bestimmt man das Volumen eines unregelmäßigen Steins?',o:['Man taucht ihn in einen Messzylinder mit Wasser und schaut, wie viel das Wasser steigt.','Man misst ihn mit dem Lineal.','Man wiegt ihn.','Man schätzt.'],a:0,e:'V(Probe) = V(Wasser + Probe) − V(Wasser).'},
+{q:'1 ml entspricht …',o:['1 cm³','1 dm³','1 m³','1 mm³'],a:0,e:'1 ml = 1 cm³ und 1 l = 1 dm³.'},
+{q:'Die Lehre vom Licht heißt …',o:['Optik','Akustik','Elektrizitätslehre','Astronomie'],a:0,e:'Licht → Optik 👀.'},
+{q:'Die Lehre vom Schall heißt …',o:['Akustik','Optik','Mechanik','Wärmelehre'],a:0,e:'Schall → Akustik 🎵.'},
+{q:'Die Lehre von Körpern und Kräften heißt …',o:['Mechanik','Atomphysik','Magnetismus','Strömungslehre'],a:0,e:'Kräfte → Mechanik ⚙️.'},
+{q:'Die Lehre von sich bewegenden Flüssigkeiten und Gasen heißt …',o:['Strömungslehre','Wärmelehre','Astronomie','Akustik'],a:0,e:'Strömung → Strömungslehre 🌊.'},
+{q:'Die Lehre vom Aufbau der Stoffe heißt …',o:['Atomphysik','Mechanik','Optik','Magnetismus'],a:0,e:'Alle Stoffe sind aus Atomen aufgebaut → Atomphysik ⚛️.'}
+];
+MC.forEach(q=>q.t='mc');
+
+const TF=[
+{q:'Nur Lebewesen sind träge – Steine und Autos nicht.',a:false,e:'Falsch! ALLE Körper sind träge – auch Steine, Autos und Schultaschen.'},
+{q:'Ein Körper bleibt in Ruhe oder in gleichförmiger Bewegung, solange keine Kraft auf ihn einwirkt.',a:true,e:'Richtig – das ist das Trägheitsgesetz!'},
+{q:'Je größer die Masse, desto kleiner die Trägheit.',a:false,e:'Falsch – je größer die Masse, desto GRÖSSER die Trägheit.'},
+{q:'1 t = 1000 kg',a:true,e:'Stimmt!'},
+{q:'1 kg = 10 dag',a:false,e:'Falsch – 1 kg = 100 dag.'},
+{q:'1 dag = 10 g',a:true,e:'Stimmt! 10 dag Wurst = 100 g 🥓'},
+{q:'1 g = 0,001 kg',a:true,e:'Stimmt – ein Gramm ist ein Tausendstel Kilogramm.'},
+{q:'Grad Celsius ist die SI-Basiseinheit der Temperatur.',a:false,e:'Falsch – im SI ist es Kelvin (K).'},
+{q:'Die Optik ist die Lehre vom Schall.',a:false,e:'Falsch – Optik = Licht, Akustik = Schall.'},
+{q:'Dichte = Volumen : Masse',a:false,e:'Falsch – Dichte = Masse : Volumen.'},
+{q:'Mithilfe der Dichte können wir Stoffe voneinander unterscheiden.',a:true,e:'Richtig! Jeder Stoff hat seine typische Dichte.'},
+{q:'Gleich schwere Körper haben gleiche Massen.',a:true,e:'Stimmt!'},
+{q:'Die Einheit Volt ist nach Alessandro Volta benannt.',a:true,e:'Stimmt!'},
+{q:'Newton ist die Einheit der Leistung.',a:false,e:'Falsch – Newton ist die Einheit der Kraft. Leistung misst man in Watt.'},
+{q:'In vielen Waagen befinden sich Federn, die gedehnt oder gestaucht werden.',a:true,e:'Richtig!'},
+{q:'Einen Messzylinder liest man an der höchsten Stelle der Wasseroberfläche ab.',a:false,e:'Falsch – an der TIEFSTEN Stelle des Meniskus.'},
+{q:'Die Anziehungskraft der Erde spüren wir als Gewicht.',a:true,e:'Stimmt!'},
+{q:'Das SI-System hat 7 Grundgrößen.',a:true,e:'Stimmt – Länge, Masse, Zeit, Temperatur, Stromstärke, Stoffmenge, Lichtstärke.'},
+{q:'Die Kraft ist eine SI-Grundgröße.',a:false,e:'Falsch – Kraft gehört nicht zu den 7 Grundgrößen.'},
+{q:'Bei einer Vollbremsung wird man nach hinten in den Sitz gedrückt.',a:false,e:'Falsch – nach vorne! Nach hinten geht es beim Losfahren.'},
+{q:'Physik kommt vom griechischen Wort „physis“ (Natur).',a:true,e:'Stimmt!'},
+{q:'Die Masse misst man mit einem Messzylinder.',a:false,e:'Falsch – mit einer Waage. Der Messzylinder misst das Volumen.'}
+];
+TF.forEach(q=>q.t='tf');
+
+const FILL=[
+{q:'Körper bestehen aus verschiedensten ___ („Stoffen“).',o:['Materialien','Farben','Kräften','Einheiten'],a:0,e:'Körper bestehen aus verschiedensten Materialien.'},
+{q:'Sie haben zwei gemeinsame ___, die man unter dem Begriff Masse zusammenfasst.',o:['Eigenschaften','Farben','Formen','Namen'],a:0,e:'Trägheit und Anziehung sind die zwei gemeinsamen Eigenschaften.'},
+{q:'Zwei gemeinsame Eigenschaften fasst man unter dem Begriff ___ zusammen.',o:['Masse','Dichte','Volumen','Kraft'],a:0,e:'Trägheit + Anziehung = Masse.'},
+{q:'Jeder Körper setzt einer Änderung seiner ___ oder seiner Bewegungsrichtung einen Widerstand entgegen.',o:['Geschwindigkeit','Farbe','Temperatur','Masse'],a:0,e:'Geschwindigkeit oder Bewegungsrichtung ändern → der Körper „wehrt sich“.'},
+{q:'Diese Eigenschaft (Widerstand gegen Bewegungsänderung) wird ___ genannt.',o:['Trägheit','Dichte','Spannung','Frequenz'],a:0,e:'Das ist die Trägheit.'},
+{q:'Die Anziehungskraft spüren wir auf der ___ als Gewicht.',o:['Erde','Sonne','Waage','Haut'],a:0,e:'Auf der Erde spüren wir sie als Gewicht.'},
+{q:'Die Anziehungskraft spüren wir auf der Erde als ___.',o:['Gewicht','Wärme','Licht','Schall'],a:0,e:'Als Gewicht!'},
+{q:'1 kg Masse entspricht etwa der Masse von ___ Wasser.',o:['1 Liter','1 Tropfen','1 Kübel','10 Litern'],a:0,e:'1 Liter = 1 dm³ Wasser ≈ 1 kg.'},
+{q:'Alle ___ zeigen dasselbe Verhalten: Sie wollen ihren Bewegungszustand beibehalten.',o:['Körper','Lebewesen','Tiere','Flüssigkeiten'],a:0,e:'Alle KÖRPER – nicht nur Lebewesen!'},
+{q:'Die Trägheit eines Körpers ist abhängig von seiner ___.',o:['Masse','Farbe','Größe','Form'],a:0,e:'Masse!'},
+{q:'Unter der Dichte eines Stoffes verstehen wir die Masse pro ___.',o:['Raumeinheit','Zeiteinheit','Kraft','Gramm'],a:0,e:'Dichte = Masse pro Raumeinheit (Volumen).'},
+{q:'Die Masse eines Körpers bestimmen wir mit einer ___.',o:['Waage','Uhr','Lupe','Lineal'],a:0,e:'Waage!'},
+{q:'Die Einheit der Masse ist 1 ___.',o:['Kilogramm','Meter','Liter','Newton'],a:0,e:'Kilogramm (kg).'},
+{q:'Mithilfe der Dichte können wir ___ voneinander unterscheiden.',o:['Stoffe','Farben','Töne','Planeten'],a:0,e:'Jeder Stoff hat seine eigene Dichte.'},
+{q:'Ein Messwert besteht aus einer ___ und einer Maßeinheit.',o:['Maßzahl','Messgröße','Waage','Formel'],a:0,e:'Maßzahl + Maßeinheit.'},
+{q:'Die Physik beschreibt Naturerscheinungen und erforscht ___.',o:['Naturgesetze','Kochrezepte','Sprachen','Länder'],a:0,e:'Naturgesetze!'},
+{q:'Technik/Mechanik ist angewandte ___.',o:['Physik','Biologie','Geschichte','Musik'],a:0,e:'Angewandte Physik!'},
+{q:'Die Masse ist ein Maß für die ___ eines Körpers.',o:['Trägheit','Farbe','Temperatur','Länge'],a:0,e:'Masse = Maß für Trägheit.'},
+{q:'Das Urkilogramm ist ein Zylinder aus ___.',o:['Platin-Iridium','Holz','Glas','Kupfer'],a:0,e:'Platin-Iridium, in Paris.'},
+{q:'Den Messzylinder liest man an der ___ Stelle ab.',o:['tiefsten','höchsten','linken','schönsten'],a:0,e:'Tiefste Stelle des Meniskus!'}
+];
+FILL.forEach(q=>q.t='fill');
+
+const MATCH={
+ teil:{title:'Teilgebiete der Physik',em:'🧩',pairs:[['Lehre vom Licht','Optik'],['Lehre von sich bewegenden Flüssigkeiten und Gasen','Strömungslehre'],['Lehre vom Aufbau der Stoffe','Atomphysik'],['Lehre vom Schall','Akustik'],['Lehre von Körpern und Kräften','Mechanik'],['Lehre von den elektrischen Ladungen und vom Strom','Elektrizitätslehre'],['Lehre von den magnetischen Erscheinungen','Magnetismus'],['Lehre von den Himmelskörpern','Astronomie'],['Lehre von den Wärmeerscheinungen','Wärmelehre']]},
+ forscher:{title:'Forscher → Einheit',em:'👨‍🔬',pairs:[['André Marie Ampère','Ampere (A)'],['Antoine Henri Becquerel','Becquerel (Bq)'],['Charles Augustin de Coulomb','Coulomb (C)'],['Anders Celsius','Grad Celsius (°C)'],['Michael Faraday','Farad (F)'],['Joseph Henry','Henry (H)'],['Heinrich Hertz','Hertz (Hz)'],['James Prescott Joule','Joule (J)'],['Sir Isaac Newton','Newton (N)'],['Georg Simon Ohm','Ohm (Ω)'],['Blaise Pascal','Pascal (Pa)'],['Alessandro Volta','Volt (V)'],['James Watt','Watt (W)']]},
+ groesse:{title:'Größe → Einheit',em:'📐',pairs:[['elektrische Stromstärke (I)','Ampere (A)'],['Aktivität radioaktiver Substanz (A)','Becquerel (Bq)'],['elektrische Ladung (Q)','Coulomb (C)'],['Temperatur (T)','Grad Celsius (°C)'],['elektrische Kapazität (C)','Farad (F)'],['Induktivität (L)','Henry (H)'],['Frequenz (f)','Hertz (Hz)'],['Arbeit (W)','Joule (J)'],['Kraft (F)','Newton (N)'],['elektrischer Widerstand (R)','Ohm (Ω)'],['Druck (p)','Pascal (Pa)'],['elektrische Spannung (U)','Volt (V)'],['Leistung (P)','Watt (W)']]},
+ si:{title:'SI-Grundgrößen',em:'🌐',pairs:[['Länge','Meter (m)'],['Masse','Kilogramm (kg)'],['Zeit','Sekunde (s)'],['Temperatur','Kelvin (K)'],['Stromstärke','Ampere (A)'],['Stoffmenge','Mol (mol)'],['Lichtstärke','Candela (cd)']]}
+};
+
+const QUIZZES=[
+ {id:'mc',em:'🎯',title:'Multiple-Choice-Mix',desc:'10 Fragen quer durch den Stoff',color:'#ffe08a'},
+ {id:'tf',em:'✅',title:'Wahr oder Falsch?',desc:'12 Behauptungen – stimmt das?',color:'#c9f7dc'},
+ {id:'fill',em:'✍️',title:'Lückentext',desc:'Merksätze vervollständigen',color:'#ffc6dc'},
+ {id:'match',em:'🔗',title:'Zuordnen',desc:'Forscher, Einheiten, Teilgebiete',color:'#d8c6ff'},
+ {id:'conv',em:'🔢',title:'Umrechnungs-Werkstatt',desc:'t, kg, dag, g, mg',color:'#ffd9b0'},
+ {id:'crash',em:'🚗',title:'Crashtest mit Kevin',desc:'Wohin fliegt der Dummy?',color:'#c6e8ff'},
+ {id:'lab',em:'🧪',title:'Dichte-Labor',desc:'Messen, rechnen, Stoff erraten',color:'#b8f0f0'},
+ {id:'boss',em:'👑',title:'Großer Abschlusstest',desc:'15 gemischte Fragen + Note',color:'#ffb3b3'}
+];
+
+/* ================== STARTSEITE ================== */
+function home(){
+ app.innerHTML=`
+ <div class="card hero pop">
+  <div>${mascot(110)}</div>
+  <div class="bubble">
+   <b>Servus Flora! Ich bin Prof. Quanti! 🎓</b><br>
+   Gemeinsam machen wir dich zum <b>Physik-Profi</b>. Erst lernen, dann Quiz – für jede richtige Antwort gibt's ⭐!
+   <div class="joke">😂 ${pick(JOKES)}</div>
+  </div>
+ </div>
+ <div class="section-title">📚 Lernstationen</div>
+ <div class="tiles">${TOPICS.map(t=>`<button class="tile" style="background:${t.color}" onclick="showTopic('${t.id}',0)"><span class="em">${t.em}</span><b>${t.title}</b><small>${t.pages.length} Seiten</small></button>`).join('')}</div>
+ <br>
+ <div class="section-title">🎮 Quiz-Zone</div>
+ <div class="tiles">${QUIZZES.map(q=>{const b=store.best[q.id];return `<button class="tile" style="background:${q.color}" onclick="startQuiz('${q.id}')"><span class="em">${q.em}</span><b>${q.title}</b><small>${q.desc}</small>${b?`<br><span class="rec">🏆 Rekord: ${b}</span>`:''}</button>`}).join('')}</div>`;
+ top0();
+}
+
+/* ================== LERNEN ================== */
+function showTopic(id,p){
+ const t=TOPICS.find(x=>x.id===id); const n=t.pages.length; const last=p===n-1;
+ const quiz=QUIZZES.find(q=>q.id===t.quiz);
+ app.innerHTML=`<button class="back" onclick="home()">← zurück zur Übersicht</button>
+ <div class="card pop" style="border-top:14px solid ${t.color}">
+  <div class="row between"><h1>${t.em} ${t.title}</h1><span class="rec" style="border:2px solid var(--ink);border-radius:999px;padding:0 10px">Seite ${p+1}/${n}</span></div>
+  ${t.pages[p]}
+  <div class="dots">${t.pages.map((_,k)=>`<i class="${k===p?'on':''}"></i>`).join('')}</div>
+  <div class="row between">
+   <button class="btn" ${p===0?'disabled style="opacity:.4"':''} onclick="showTopic('${id}',${p-1})">⬅️ Zurück</button>
+   ${last?`<button class="btn primary" onclick="startQuiz('${t.quiz}')">${quiz.em} Zum Quiz: ${quiz.title}</button>`:`<button class="btn go" onclick="showTopic('${id}',${p+1})">Weiter ➡️</button>`}
+  </div>
+ </div>`;
+ top0();
+}
+
+/* ================== QUIZ-STEUERUNG ================== */
+function startQuiz(id){
+ if(id==='mc') return runQuiz(()=>shuffle(MC).slice(0,10),'mc','🎯 Multiple-Choice-Mix');
+ if(id==='tf') return runQuiz(()=>shuffle(TF).slice(0,12),'tf','✅ Wahr oder Falsch?');
+ if(id==='fill') return runQuiz(()=>shuffle(FILL).slice(0,10),'fill','✍️ Lückentext');
+ if(id==='boss') return runQuiz(()=>shuffle([...shuffle(MC).slice(0,7),...shuffle(TF).slice(0,4),...shuffle(FILL).slice(0,4)]),'boss','👑 Großer Abschlusstest');
+ if(id==='match') return matchMenu();
+ if(id==='conv') return runConv();
+ if(id==='crash') return runCrash();
+ if(id==='lab') return runLab();
+}
+
+function header(title,i,total){
+ return `<div class="row between"><h2 style="margin:0">${title}</h2><b>${i+1} / ${total}</b></div>
+ <div class="progress"><div style="width:${i/total*100}%"></div></div>`;
+}
+
+function feedback(ok,expl,next,label='Weiter ➡️'){
+ const fb=$('#fb');
+ fb.innerHTML=`<div class="fb ${ok?'ok':'no'} pop"><b>${ok?pick(PRAISE):pick(OOPS)}</b><br>${expl||''}<div class="row" style="margin-top:10px"><button class="btn go" id="nextBtn">${label}</button></div></div>`;
+ const b=$('#nextBtn'); b.onclick=next; b.focus({preventScroll:true});
+ fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function runQuiz(make,mode,title){
+ const qs=make(); let i=0,score=0; const total=qs.length;
+ function render(){
+  const q=qs[i]; let opts,correct;
+  if(q.t==='tf'){opts=['Wahr ✅','Falsch ❌'];correct=q.a?0:1}
+  else{const idx=shuffle(q.o.map((_,k)=>k));opts=idx.map(k=>q.o[k]);correct=idx.indexOf(q.a)}
+  const label=q.t==='tf'?'Wahr oder falsch?':q.t==='fill'?'Was gehört in die Lücke?':'Wähle die richtige Antwort';
+  const qtext=q.t==='fill'?q.q.replace('___','<span class="blank">???</span>'):q.q;
+  app.innerHTML=`<button class="back" onclick="home()">← Quiz beenden</button><div class="card pop">${header(title,i,total)}
+   <span class="qtype">${label}</span><div class="q">${qtext}</div>
+   <div class="opts ${q.t==='tf'?'tf':''}">${opts.map((o,k)=>`<button class="btn opt" data-k="${k}">${o}</button>`).join('')}</div>
+   <div id="fb"></div></div>`;
+  const bs=[...app.querySelectorAll('.opt')];
+  bs.forEach(b=>b.onclick=()=>{
+   const k=+b.dataset.k, ok=k===correct;
+   bs.forEach(x=>x.disabled=true);
+   if(ok){score++;b.classList.add('right')}else{b.classList.add('wrong','shake');bs[correct].classList.add('right')}
+   if(q.t==='fill'){const bl=app.querySelector('.blank');bl.textContent=q.o[q.a];bl.classList.add('filled')}
+   feedback(ok,q.e,()=>{i++;i<total?render():endScreen(mode,title,score,total,()=>runQuiz(make,mode,title))},i===total-1?'Ergebnis 🏁':'Weiter ➡️');
+  });
+  top0();
+ }
+ render();
+}
+
+function endScreen(mode,title,score,total,again){
+ addStars(score);
+ const pct=score/total; const prev=store.best[mode];
+ const prevScore=prev?parseInt(prev):-1;
+ if(score>prevScore){store.best[mode]=score+'/'+total;save()}
+ let face,msg;
+ if(pct===1){face='🏆🤩';msg='PERFEKT! Du bist offiziell ein Physik-Genie!'}
+ else if(pct>=.8){face='🚀😎';msg='Super stark! Fast alles richtig!'}
+ else if(pct>=.6){face='👍🙂';msg='Gut gemacht! Mit ein bisschen Übung wird das perfekt.'}
+ else if(pct>=.4){face='💪😅';msg='Nicht schlecht – schau dir die Lernstation nochmal an und probier es wieder!'}
+ else {face='🐢📚';msg='Kein Problem – auch Prof. Quanti hat klein angefangen. Nochmal lernen und neu starten!'}
+ let grade='';
+ if(mode==='boss'){
+  const g=score>=14?['1','Sehr gut 🏆']:score>=12?['2','Gut 🌟']:score>=10?['3','Befriedigend 👍']:score>=8?['4','Genügend 🙂']:['5','Nicht genügend – aber Prof. Quanti glaubt an dich! 💪'];
+  grade=`<p class="center"><span class="grade">Note ${g[0]}: ${g[1]}</span></p>`;
+ }
+ app.innerHTML=`<div class="card pop center">
+  <div class="result-big">${face}</div>
+  <h1>${score} von ${total} richtig, Flora!</h1>${grade}
+  <p>${msg}</p><p><b>+${score} ⭐</b> gesammelt ${score>prevScore&&prevScore>=0?'· <b>Neuer Rekord! 🎉</b>':''}</p>
+  <div style="display:flex;justify-content:center">${mascot(90)}</div>
+  <div class="row" style="justify-content:center">
+   <button class="btn primary" id="againBtn">🔁 Nochmal</button>
+   <button class="btn" onclick="home()">🏠 Zur Übersicht</button>
+  </div></div>`;
+ $('#againBtn').onclick=again;
+ if(pct>=.8)confetti();
+ top0();
+}
+
+/* ================== ZUORDNEN ================== */
+function matchMenu(){
+ app.innerHTML=`<button class="back" onclick="home()">← zurück</button><div class="card pop"><h1>🔗 Zuordnen</h1>
+ <p>Tippe links einen Begriff an – und dann rechts das passende Gegenstück. Jede Runde: 6 zufällige Paare.</p>
+ <div class="tiles">${Object.entries(MATCH).map(([k,m])=>`<button class="tile" style="background:#f1eaff" onclick="runMatch('${k}')"><span class="em">${m.em}</span><b>${m.title}</b><small>${m.pairs.length} Paare im Topf</small>${store.best['match-'+k]?`<br><span class="rec">🏆 ${store.best['match-'+k]}</span>`:''}</button>`).join('')}</div></div>`;
+ top0();
+}
+function runMatch(key){
+ const set=MATCH[key]; const pairs=shuffle(set.pairs).slice(0,6);
+ const left=pairs.map((p,k)=>({t:p[0],k})); const right=shuffle(pairs.map((p,k)=>({t:p[1],k})));
+ let sL=null,sR=null,done=0,miss=0;
+ app.innerHTML=`<button class="back" onclick="matchMenu()">← andere Kategorie</button><div class="card pop">
+  <div class="row between"><h2 style="margin:0">${set.em} ${set.title}</h2><b id="mstat">0 / ${pairs.length} · Fehler: 0</b></div>
+  <div class="progress"><div id="mprog" style="width:0"></div></div>
+  <div class="mcols"><div>${left.map(x=>`<button class="btn ml" data-k="${x.k}">${x.t}</button>`).join('')}</div>
+  <div>${right.map(x=>`<button class="btn mr" data-k="${x.k}">${x.t}</button>`).join('')}</div></div>
+  <div id="fb"></div></div>`;
+ const L=[...app.querySelectorAll('.ml')],R=[...app.querySelectorAll('.mr')];
+ function check(){
+  if(sL===null||sR===null)return;
+  const bl=L.find(b=>+b.dataset.k===sL), br=R.find(b=>+b.dataset.k===sR);
+  if(sL===sR){
+   [bl,br].forEach(b=>{b.classList.remove('sel');b.classList.add('right','pop');b.disabled=true});done++;
+  }else{
+   miss++;[bl,br].forEach(b=>{b.classList.remove('sel');b.classList.add('wrong','shake')});
+   setTimeout(()=>[bl,br].forEach(b=>b.classList.remove('wrong','shake')),550);
+  }
+  sL=sR=null;
+  $('#mstat').textContent=`${done} / ${pairs.length} · Fehler: ${miss}`;
+  $('#mprog').style.width=(done/pairs.length*100)+'%';
+  if(done===pairs.length){
+   const sc=Math.max(pairs.length-miss,0);
+   setTimeout(()=>endScreen('match-'+key,set.title,sc,pairs.length,()=>runMatch(key)),600);
+  }
+ }
+ L.forEach(b=>b.onclick=()=>{L.forEach(x=>x.classList.remove('sel'));sL=+b.dataset.k;b.classList.add('sel');check()});
+ R.forEach(b=>b.onclick=()=>{R.forEach(x=>x.classList.remove('sel'));sR=+b.dataset.k;b.classList.add('sel');check()});
+ top0();
+}
+
+/* ================== UMRECHNEN ================== */
+const CONV=[
+ ()=>{const v=pick([1,2,3,5,0.5,1.5,2.5,0.25,4,7]);return{q:`${fmt(v)} kg`,a:v*1000,u:'g',h:'1 kg = 1000 g → mal 1000'}},
+ ()=>{const v=pick([1000,2000,500,250,1500,3500,750]);return{q:`${fmt(v)} g`,a:v/1000,u:'kg',h:'1000 g = 1 kg → durch 1000'}},
+ ()=>{const v=pick([1,2,3,0.5,1.5,4,10]);return{q:`${fmt(v)} t`,a:v*1000,u:'kg',h:'1 t = 1000 kg → mal 1000'}},
+ ()=>{const v=pick([2000,5000,1500,500,12000]);return{q:`${fmt(v)} kg`,a:v/1000,u:'t',h:'1000 kg = 1 t → durch 1000'}},
+ ()=>{const v=pick([1,2,3,0.5,1.5,5]);return{q:`${fmt(v)} kg`,a:v*100,u:'dag',h:'1 kg = 100 dag → mal 100'}},
+ ()=>{const v=pick([1,2,5,10,25,50,12]);return{q:`${fmt(v)} dag`,a:v*10,u:'g',h:'1 dag = 10 g → mal 10'}},
+ ()=>{const v=pick([100,200,50,250,500,150]);return{q:`${fmt(v)} dag`,a:v/100,u:'kg',h:'100 dag = 1 kg → durch 100'}},
+ ()=>{const v=pick([20,50,100,150,300]);return{q:`${fmt(v)} g`,a:v/10,u:'dag',h:'10 g = 1 dag → durch 10'}},
+ ()=>{const v=pick([1,2,5,0.5,3]);return{q:`${fmt(v)} g`,a:v*1000,u:'mg',h:'1 g = 1000 mg → mal 1000'}},
+ ()=>{const v=pick([1000,500,250,2000,100]);return{q:`${fmt(v)} mg`,a:v/1000,u:'g',h:'1000 mg = 1 g → durch 1000'}},
+ ()=>{const v=pick([1,2,5,10]);return{q:`${fmt(v)} g`,a:v/1000,u:'kg',h:'1 g = 0,001 kg → durch 1000'}}
+];
+function runConv(){
+ const tasks=shuffle(CONV).slice(0,10).map(f=>f()); let i=0,score=0; const total=tasks.length;
+ const pics=['🧈','🍎','🐘','🥓','🍫','🧀','🚚','💊','🥔','🍬'];
+ function render(){
+  const t=tasks[i];
+  app.innerHTML=`<button class="back" onclick="home()">← beenden</button><div class="card pop">${header('🔢 Umrechnungs-Werkstatt',i,total)}
+  <div class="clip">${pics[i%pics.length]}⚖️</div>
+  <div class="q center">Wie viel sind <b>${t.q}</b> in <b>${t.u}</b>?</div>
+  <div class="row" style="justify-content:center"><span class="unit">${t.q} =</span><input class="inp" id="ans" inputmode="decimal" autocomplete="off" placeholder="?"><span class="unit">${t.u}</span>
+  <button class="btn primary" id="chk">Prüfen ✔️</button></div>
+  <p class="center"><small>Tipp: Kommazahlen mit Komma schreiben, z. B. 0,5</small></p>
+  <div id="fb"></div></div>`;
+  const inp=$('#ans'); inp.focus();
+  const go=()=>{
+   const v=parseNum(inp.value); if(v===null){inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),400);return}
+   const ok=Math.abs(v-t.a)<1e-9; if(ok)score++;
+   inp.disabled=true;$('#chk').disabled=true;inp.style.background=ok?'#dcfbea':'#ffe4e4';
+   feedback(ok,`${t.q} = <b>${fmt(t.a)} ${t.u}</b><br><small>${t.h}</small>`,()=>{i++;i<total?render():endScreen('conv','Umrechnungs-Werkstatt',score,total,runConv)},i===total-1?'Ergebnis 🏁':'Weiter ➡️');
+  };
+  $('#chk').onclick=go; inp.onkeydown=e=>{if(e.key==='Enter')go()};
+ }
+ render(); top0();
+}
+
+/* ================== CRASHTEST ================== */
+const CRASH=[
+ {s:'Grün! Das Auto fährt rasant los! 🚦💨',a:'hinten',car:'translate(0px,-14px)',e:'Kevin will <b>in Ruhe bleiben</b> – das Auto fährt sozusagen unter ihm weg. Er wird <b>nach hinten</b> in den Sitz gedrückt.'},
+ {s:'Vollbremsung! Eine Katze läuft über die Straße! 🛑🐈',a:'vorne',car:'translate(0px,6px)',e:'Kevin will mit der <b>alten Geschwindigkeit weiterfahren</b> – darum fliegt er <b>nach vorne</b>. Gut, dass er angeschnallt ist! 🦺'},
+ {s:'Scharfe Linkskurve! ↰',a:'rechts',car:'rotate(-20deg)',e:'Kevin will <b>geradeaus weiter</b>, das Auto biegt nach links. Er wird <b>nach außen</b> gedrückt – also <b>nach rechts</b>.'},
+ {s:'Scharfe Rechtskurve! ↱',a:'links',car:'rotate(20deg)',e:'Kevin will <b>geradeaus weiter</b>, das Auto biegt nach rechts. Er wird <b>nach außen</b> gedrückt – also <b>nach links</b>.'},
+ {s:'Das Auto fährt ganz gleichmäßig geradeaus auf der Autobahn. 🛣️',a:'ruhig',car:'translate(0px,0px)',e:'Keine Änderung der Bewegung → Kevin bleibt <b>ruhig sitzen</b>. Das ist <b>gleichförmige Bewegung</b> – genau wie im Trägheitsgesetz!'},
+ {s:'Das Auto steht an der Ampel und bleibt stehen. 🅿️',a:'ruhig',car:'translate(0px,0px)',e:'Keine Kraft, keine Änderung → Kevin bleibt <b>in Ruhe</b>.'}
+];
+const KMOVE={vorne:'translate(0px,-22px)',hinten:'translate(0px,16px)',links:'translate(-20px,0px)',rechts:'translate(20px,0px)',ruhig:'translate(0px,0px)'};
+const KOPTS=[['vorne','⬆️ nach vorne'],['hinten','⬇️ nach hinten'],['links','⬅️ nach links'],['rechts','➡️ nach rechts'],['ruhig','😌 bleibt ruhig sitzen']];
+function carSVG(){return `<svg viewBox="0 0 220 240" width="220" height="240">
+ <rect x="0" y="0" width="220" height="240" fill="#9aa3ad" rx="14"/>
+ <line x1="110" y1="0" x2="110" y2="240" stroke="#fff" stroke-width="5" stroke-dasharray="18 14"/>
+ <g id="car" style="transform-box:fill-box;transform-origin:center">
+  <rect x="55" y="30" width="110" height="180" rx="30" fill="#ff6b9d" stroke="#1d1b3a" stroke-width="4"/>
+  <path d="M68 62 Q110 44 152 62 L146 86 Q110 76 74 86 Z" fill="#c6e8ff" stroke="#1d1b3a" stroke-width="3"/>
+  <rect x="72" y="170" width="76" height="22" rx="8" fill="#c6e8ff" stroke="#1d1b3a" stroke-width="3"/>
+  <circle cx="60" cy="44" r="5" fill="#fff59a" stroke="#1d1b3a" stroke-width="2"/><circle cx="160" cy="44" r="5" fill="#fff59a" stroke="#1d1b3a" stroke-width="2"/>
+  <rect x="78" y="112" width="40" height="44" rx="8" fill="#5a4a8a" stroke="#1d1b3a" stroke-width="3"/>
+  <ellipse cx="98" cy="100" rx="15" ry="5" fill="none" stroke="#1d1b3a" stroke-width="4"/>
+  <g id="kevin" style="transform-box:fill-box;transform-origin:center">${dummy(98,128,13)}</g>
+  <text x="110" y="24" text-anchor="middle" font-size="12" font-family="Fredoka,sans-serif" font-weight="700" fill="#1d1b3a">▲ vorne</text>
+ </g></svg>`}
+function runCrash(){
+ const rounds=[...shuffle(CRASH),...shuffle(CRASH).slice(0,2)]; let i=0,score=0; const total=rounds.length;
+ function render(){
+  const r=rounds[i];
+  app.innerHTML=`<button class="back" onclick="home()">← beenden</button><div class="card pop">${header('🚗 Crashtest mit Kevin',i,total)}
+  <p>Das ist <b>Kevin</b>, unser Crashtest-Dummy. Er sitzt <b>nicht</b> angeschnallt (bitte nicht nachmachen! 🙅). Wohin bewegt sich sein Kopf?</p>
+  <div class="q center">${r.s}</div>
+  <div class="crashstage">${carSVG()}</div>
+  <div class="opts">${KOPTS.map(([k,l])=>`<button class="btn opt" data-k="${k}">${l}</button>`).join('')}</div>
+  <div id="fb"></div></div>`;
+  const bs=[...app.querySelectorAll('.opt')];
+  bs.forEach(b=>b.onclick=()=>{
+   const ok=b.dataset.k===r.a; if(ok)score++;
+   bs.forEach(x=>x.disabled=true);
+   if(ok)b.classList.add('right');else{b.classList.add('wrong','shake');bs.find(x=>x.dataset.k===r.a).classList.add('right')}
+   $('#car').style.transform=r.car;
+   setTimeout(()=>{$('#kevin').style.transform=KMOVE[r.a]},120);
+   feedback(ok,r.e,()=>{i++;i<total?render():endScreen('crash','Crashtest mit Kevin',score,total,runCrash)},i===total-1?'Ergebnis 🏁':'Nächster Test ➡️');
+  });
+  top0();
+ }
+ render();
+}
+
+/* ================== DICHTE-LABOR ================== */
+const STOFFE=[['Glas','🪟',2.5],['Aluminium','🥫',2.7],['Eisen','🔩',7.9],['Kupfer','🟠',8.9],['Silber','🥈',10.5],['Blei','⚓',11.3],['Gold','🥇',19.3]];
+function runLab(){
+ const N=3; const exps=shuffle(STOFFE).slice(0,N).map(s=>{
+  const V=pick([5,10,15,20]); const V0=pick([30,40,50,60].filter(x=>x+V<=95));
+  return{name:s[0],em:s[1],rho:s[2],V,V0,m:Math.round(s[2]*V*10)/10};
+ });
+ let e=0,step=0,score=0; const total=N*3;
+ function render(){
+  const x=exps[e];
+  const stepsHTML=['① Volumen','② Dichte','③ Welcher Stoff?'].map((s,k)=>`<span class="qtype" style="background:${k<step?'#3ddc97':k===step?'#ff6b9d':'#bbb'};color:${k<step?'#1d1b3a':'#fff'}">${s}</span>`).join(' ');
+  let task='';
+  if(step===0) task=`<div class="q">Wie groß ist das <b>Volumen der Probe</b>?</div>
+   <div class="row"><span class="unit">V(Probe) =</span><input class="inp" id="ans" inputmode="decimal" autocomplete="off"><span class="unit">cm³</span><button class="btn primary" id="chk">Prüfen ✔️</button></div>
+   <p><small>Tipp: Wasser + Probe minus nur Wasser. Lies an der tiefsten Stelle ab!</small></p>`;
+  if(step===1) task=`<div class="q">Berechne die <b>Dichte</b>: ${fmt(x.m)} g : ${x.V} cm³ = ?</div>
+   <div class="row"><span class="unit">ρ =</span><input class="inp" id="ans" inputmode="decimal" autocomplete="off"><span class="unit">g/cm³</span><button class="btn primary" id="chk">Prüfen ✔️</button></div>
+   <p><small>Tipp: Dichte = Masse : Volumen. Auf eine Kommastelle genau reicht.</small></p>`;
+  if(step===2) task=`<div class="q">Die Dichte ist <b>${fmt(x.rho)} g/cm³</b>. Welcher Stoff ist das? 🕵️</div>
+   <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${STOFFE.map(s=>`<button class="btn opt" data-n="${s[0]}">${s[1]} ${s[0]}<br><small>${fmt(s[2])} g/cm³</small></button>`).join('')}</div>`;
+  app.innerHTML=`<button class="back" onclick="home()">← Labor verlassen</button><div class="card pop">${header('🧪 Dichte-Labor',e*3+step,total)}
+  <p><b>Experiment ${e+1} von ${N}:</b> Ein geheimnisvolles Metallstück 🕵️ – finde heraus, woraus es besteht!</p>
+  <div class="labwrap">
+   <div class="labbox">⚖️ Masse<br>${scaleSVG(x.m)}</div>
+   <div class="labbox">💧 nur Wasser<br>${cylSVG(x.V0,false,95)}</div>
+   <div class="labbox">🪨 Wasser + Probe<br>${cylSVG(x.V0+x.V,true,95)}</div>
+  </div>
+  <p>${stepsHTML}</p>${task}<div id="fb"></div></div>`;
+  const next=()=>{step++;if(step>2){step=0;e++}
+   if(e<N)render();else endScreen('lab','Dichte-Labor',score,total,runLab)};
+  const isLast=e===N-1&&step===2;
+  if(step<2){
+   const inp=$('#ans');inp.focus({preventScroll:true});
+   const go=()=>{const v=parseNum(inp.value);if(v===null){inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),400);return}
+    let ok,expl;
+    if(step===0){ok=Math.abs(v-x.V)<1e-9;expl=`${x.V0+x.V} ml − ${x.V0} ml = <b>${x.V} ml = ${x.V} cm³</b>`}
+    else{ok=Math.abs(v-x.rho)<0.051;expl=`${fmt(x.m)} g : ${x.V} cm³ = <b>${fmt(x.rho)} g/cm³</b>`}
+    if(ok)score++;inp.disabled=true;$('#chk').disabled=true;inp.style.background=ok?'#dcfbea':'#ffe4e4';
+    feedback(ok,expl,next);};
+   $('#chk').onclick=go;inp.onkeydown=ev=>{if(ev.key==='Enter')go()};
+  }else{
+   const bs=[...app.querySelectorAll('.opt')];
+   bs.forEach(b=>b.onclick=()=>{const ok=b.dataset.n===x.name;if(ok)score++;bs.forEach(y=>y.disabled=true);
+    if(ok)b.classList.add('right');else{b.classList.add('wrong','shake');bs.find(y=>y.dataset.n===x.name).classList.add('right')}
+    feedback(ok,`Das Metallstück ist aus <b>${x.em} ${x.name}</b>! Mithilfe der Dichte kann man Stoffe unterscheiden.`,next,isLast?'Ergebnis 🏁':'Weiter ➡️')});
+  }
+ }
+ render(); top0();
+}
+
+/* ================== KONFETTI ================== */
+function confetti(){
+ const c=$('#confetti'),ctx=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const cols=['#ffd84d','#ff6b9d','#4dabff','#3ddc97','#a66bff','#ff9f43'];
+ const ps=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,s:6+Math.random()*7,c:pick(cols)}));
+ let t=0;(function f(){ctx.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});
+  if(++t<170)requestAnimationFrame(f);else ctx.clearRect(0,0,c.width,c.height)})();
+}
+
+updStars(); home();
+</script>
+</body>
+</html>
